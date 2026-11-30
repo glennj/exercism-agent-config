@@ -28,6 +28,23 @@ A novel story works too, but the exercise will need an icon eventually (see "Fol
 The exercise's `prerequisites` are the concepts the student must already have unlocked before attempting this one.
 Read `docs/SYLLABUS.md` and the target concept's `concepts/<slug>/introduction.md` and `about.md` before writing anything.
 
+## Concept documents
+
+- Treat the concept documents as fixed: build the exercise to fit them as they are.
+- The user may edit them.
+  Do not edit anything under `concepts/` unless the user instructs you to.
+- The maintainers want the content of a concept's `about.md` to be the same as its `introduction.md`.
+  When you edit one of these files, make the same change to the other.
+- If a concept document looks wrong or incomplete, or those two files differ in more than their top-level heading, tell the user and leave the files unchanged unless instructed otherwise.
+- Exception: for now, `commands-and-arguments` is allowed to have a different `about.md` and `introduction.md`.
+  Do not report that difference.
+
+## Choose the topics
+
+The exercise does not need to cover every topic in the concept introduction.
+Before writing any files, decide which topics the tasks will cover and which are out of scope.
+If in doubt about whether to include or exclude a topic, ask the user.
+
 ## Step 1: Scaffold the exercise directory
 
 Create `exercises/concept/<slug>/` (kebab-case directory) with these files.
@@ -63,8 +80,23 @@ Do not modify it.
 ### `.docs/introduction.md` — concept intro for this exercise
 
 - Introduces the concept(s) the exercise teaches, as the student will see it alongside the exercise.
-- Derive it from `concepts/<slug>/introduction.md`, but condense: cover only what the tasks require.
-  It is fine to copy sections verbatim.
+- Do not write or edit it by hand.
+  Create `.docs/introduction.md.tpl` with this content, then generate the file:
+
+  ```markdown
+  # Introduction
+
+  %{concept:<concept-slug>}
+  ```
+
+  ```bash
+  bin/configlet generate -e <slug> -u -y
+  ```
+
+  If `bin/configlet` does not exist, run `bin/fetch-configlet` first.
+
+- The generated file contains the whole concept introduction, including topics the exercise does not cover.
+  That is expected.
 
 ### `.docs/instructions.md` — story and tasks
 
@@ -132,7 +164,7 @@ The Concepts this exercise unlocks are:
 ```
 
 Every learning objective must be addressable in the exercise itself.
-For each objective, be able to point to where the student learns it (`.docs/introduction.md`, stub comments) and, where practical, where the student practices it (a task in `.docs/instructions.md` and its tests).
+For each objective, be able to point to where the student learns it (`.docs/introduction.md`, instructions, hints, stub comments) and, where practical, where the student practices it (a task in `.docs/instructions.md` and its tests).
 If an objective is neither taught nor exercised, reword the objective or change the exercise.
 
 ## Step 2: Register the exercise in the track config
@@ -203,14 +235,18 @@ Run these in order and report the results honestly:
 
    If `bin/configlet` does not exist, run `bin/fetch-configlet` first.
    If configlet cannot be fetched or run, say so — never claim it passed.
+   Lint fails if the generated `.docs/introduction.md` is missing.
 
-5. **Review the diff:** `git status` and `git diff` — changes should be limited to the new exercise directory and the `exercises.concept` / `status` entries in `config.json`.
+5. **Review the diff:** `git status` and `git diff` — your changes should be limited to the new exercise directory and the `exercises.concept` / `status` entries in `config.json`, with nothing under `concepts/` unless the user asked for it.
 
 ## Gotchas
 
 - Bats `run` merges stdout and stderr into `$output`: exemplar code must not print diagnostics.
   While debugging tests, write to fd 3 (`printf '...\n' >&3`) and remove it before finishing.
 - Concept exercises have no skip directives and no `tests.toml`/`template.j2`.
+- `.docs/introduction.md` is generated.
+  After changing an exercise's `.docs/introduction.md.tpl`, or when a concept introduction it references has changed, run `bin/configlet generate -e <exercise> -u -y`.
+  To find the exercises that reference a concept: `grep -l '%{concept:<concept-slug>}' exercises/concept/*/.docs/introduction.md.tpl`.
 - Keep LF line endings everywhere.
 - The stub must remain a stub — do not let exemplar code leak into it.
 - If debugging output is added to track tooling (scripts under `bin/`), write it to stderr and remove it before finishing.
