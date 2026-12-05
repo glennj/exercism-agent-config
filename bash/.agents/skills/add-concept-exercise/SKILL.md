@@ -1,6 +1,6 @@
 ---
 name: add-concept-exercise
-description: Scaffold a complete concept exercise for the Exercism Bash track, given a concept slug. Creates the exercise directory under exercises/concept/, all student-facing and meta files, and the track-level config.json entry, then validates everything.
+description: Scaffold a complete concept exercise for the Exercism Bash track, given a concept slug. Creates the exercise directory under exercises/concept/, all student-facing and meta files, and the track-level config.json entry, then validates everything. Use when asked to add or scaffold a concept exercise for an existing concept.
 ---
 
 # Add a Concept Exercise (Bash track)
@@ -27,6 +27,7 @@ A novel story works too, but the exercise will need an icon eventually (see "Fol
 `docs/SYLLABUS.md` defines the intended concept ordering.
 The exercise's `prerequisites` are the concepts the student must already have unlocked before attempting this one.
 Read `docs/SYLLABUS.md` and the target concept's `concepts/<slug>/introduction.md` and `about.md` before writing anything.
+Also read [bash-conventions.md](../../../docs/track_topics/bash-conventions.md) and [validation.md](../../../docs/track_topics/validation.md).
 
 ## Concept documents
 
@@ -107,6 +108,7 @@ Do not modify it.
 ### `.docs/hints.md` — hints
 
 - A `## General` section, then one section per task mirroring the instruction headings.
+- Nudge learners toward the right commands, options, and syntax patterns (e.g., `$(...)`, `${...}`) without giving away exact solution lines or copy-pasteable expressions.
 - Link to relevant reference docs (GNU bash manual sections, the track's own concept pages).
 
 ### `.meta/config.json` — exercise metadata
@@ -249,6 +251,7 @@ Run these in order and report the results honestly:
   To find the exercises that reference a concept: `grep -l '%{concept:<concept-slug>}' exercises/concept/*/.docs/introduction.md.tpl`.
 - Keep LF line endings everywhere.
 - The stub must remain a stub — do not let exemplar code leak into it.
+- If a requested change alters the learning objectives in `.meta/design.md`, or relies on a concept not covered in `.docs/introduction.md`, point this out and ask whether to proceed before editing.
 - If debugging output is added to track tooling (scripts under `bin/`), write it to stderr and remove it before finishing.
 
 ## Follow-ups (mention these to the user; do only if asked)

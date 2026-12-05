@@ -3,6 +3,14 @@
 Coding agents working in this repository are configured through a few files.
 This page tells maintainers what information belongs in which file, so each fact lives in one place and the files stay useful to both people and agents.
 
+## Where to edit
+
+These files are kept in a separate agent config repository, not in the track repository.
+They are symlinked into the track repository and hidden from git, so they never appear in a track PR.
+
+- `AGENTS.md` and this file come from `_common/`, so an edit through any track's symlink changes every track.
+- Topic docs and skills come from the `<track>/` directory of the config repository.
+
 ## Where information goes
 
 | Location | Holds | Audience |
@@ -26,7 +34,8 @@ Quick test:
 ## Keeping `AGENTS.md` track-agnostic
 
 - Keep it short; link to topic docs instead of restating them.
-- Do not name track tools, languages, file extensions, or directories there.
+- Do not name track tools, languages, file extensions, or track-specific directories there.
+  The shared layout, such as `docs/track_topics/` and `.agents/skills/`, may be named.
 - When a general rule needs a track-specific detail, state the rule in `AGENTS.md` and the detail in a topic doc.
 
 ## Writing a topic doc
@@ -56,17 +65,19 @@ Facts and conventions belong in a topic doc; a skill should link to them rather 
 - Say how to verify the result, using the commands from the validation topic doc.
 - Keep `SKILL.md` focused on the procedure.
   Move long reference material into separate files in the skill directory and link to them.
-- When a skill's procedure changes, or the facts it relies on change, update it in the same PR.
+- When a skill's procedure changes, or the facts it relies on change, update it in the config repository at the same time.
 
 ## Changing the docs
 
-- When a tool, script, or convention changes, update the topic doc in the same PR.
+- When a tool, script, or convention changes, update the topic doc in the config repository at the same time.
 - When you split or rename a doc, fix links in `README.md`, other topic docs, and `AGENTS.md`.
 - Delete facts that are no longer true instead of leaving them with caveats.
 
 ## Using this layout in another track
 
-1. Use the same `AGENTS.md`; it should need no edits.
-2. Add this file at the repository root.
-3. Create `docs/track_topics/` with a `README.md` index and topic docs for that track's layout, conventions, validation, and exercise maintenance.
+Run these from the root of the config repository, with the track repository at `../<track>`.
+
+1. Run `./bootstrap.sh <track>` to create `<track>/docs/track_topics/` from the templates.
+2. Fill in the topic docs, using the prompt that `bootstrap.sh` prints.
+3. Run `./link.sh <track>` to link the shared files and the track's files into the track repository.
 4. Keep the same file names where the topic is the same, so agents find them predictably.
