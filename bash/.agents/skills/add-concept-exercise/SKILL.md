@@ -109,7 +109,8 @@ Do not modify it.
 
 - A `## General` section, then one section per task mirroring the instruction headings.
 - Nudge learners toward the right commands, options, and syntax patterns (e.g., `$(...)`, `${...}`) without giving away exact solution lines or copy-pasteable expressions.
-- Link to relevant reference docs (GNU bash manual sections, the track's own concept pages).
+- Link to relevant reference docs, such as GNU bash manual sections.
+- Do not link to or mention the track's concept pages: the exercise's introduction should contain everything that is needed.
 
 ### `.meta/config.json` — exercise metadata
 

@@ -82,7 +82,8 @@ Check `.docs/hints.md` and metadata:
 
 - `.docs/hints.md` has a `## General` section and task sections mirroring the instruction headings.
 - Hints nudge learners toward commands, options, and syntax patterns without giving away solution lines or copy-pasteable expressions.
-- Links point to the GNU Bash manual or the track's own concept pages.
+- Links point to reference docs, such as the GNU Bash manual.
+- Hints do not link to or mention the track's concept pages: the exercise's introduction should contain everything that is needed.
 - `.meta/config.json` defines `authors`, `files.solution`, `files.test`, `files.exemplar`, `files.invalidator`, and a one-sentence `blurb`.
 - `.docs/introduction.md.tpl` contains only `# Introduction` and `%{concept:<concept-slug>}`, and `.docs/introduction.md` is in sync with the concept's introduction.
 - Every learning objective in `.meta/design.md` is taught and, where practical, exercised.
