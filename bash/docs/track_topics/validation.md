@@ -37,6 +37,12 @@ For configuration or metadata changes, also run:
 bin/configlet lint
 ```
 
+After changing any concept's `introduction.md` (or a concept exercise's `.docs/introduction.md.tpl`), regenerate the exercise `introduction.md` files before linting:
+
+```bash
+bin/configlet generate -u -y
+```
+
 Use `bin/fetch-configlet` only when configlet is needed and fetching it is acceptable.
 Do not install global dependencies without approval.
 

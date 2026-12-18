@@ -65,6 +65,7 @@ Filenames use snake_case derived from the slug (e.g. `bird-count` → `bird_coun
   The `[[ $BATS_RUN_SKIPPED == "true" ]] || skip` convention applies only to practice exercises.
   `bin/validate_one_exercise` enforces this split automatically (it only checks skips outside `exercises/concept/`).
 - Use `test_snake_case_names() { # @test` and keep test order aligned with the numbered tasks in `.docs/instructions.md`.
+- Tag every test with `# bats test_tags=task:<N>` on the line immediately above the test definition, matching the task number in `.docs/instructions.md` (for example, `# bats test_tags=task:1`).
 - Use `run bash <snake_slug>.sh ...` and the `assert_success` / `assert_failure` / `assert_output` family from `bats-extra.bash`.
 - Tests are hand-written: concept exercises have no `.meta/template.j2` or `.meta/tests.toml`, and `bin/generate_tests` does not apply.
 
