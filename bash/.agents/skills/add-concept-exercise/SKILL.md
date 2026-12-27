@@ -24,9 +24,9 @@ A novel story works too, but the exercise will need an icon eventually (see "Fol
 
 ## Prerequisites: where the exercise fits in the syllabus
 
-`docs/SYLLABUS.md` defines the intended concept ordering.
+The concepts page, <https://exercism.org/tracks/bash/concepts>, shows the intended concept ordering.
 The exercise's `prerequisites` are the concepts the student must already have unlocked before attempting this one.
-Read `docs/SYLLABUS.md` and the target concept's `concepts/<slug>/introduction.md` and `about.md` before writing anything.
+Read that page and the target concept's `concepts/<slug>/introduction.md` and `about.md` before writing anything.
 Also read [bash-conventions.md](../../../docs/track_topics/bash-conventions.md) and [validation.md](../../../docs/track_topics/validation.md).
 
 ## Concept documents
@@ -64,7 +64,9 @@ Filenames use snake_case derived from the slug (e.g. `bird-count` → `bird_coun
 - **Concept exercise tests have NO skip directives.**
   The `[[ $BATS_RUN_SKIPPED == "true" ]] || skip` convention applies only to practice exercises.
   `bin/validate_one_exercise` enforces this split automatically (it only checks skips outside `exercises/concept/`).
-- Use `test_snake_case_names() { # @test` and keep test order aligned with the numbered tasks in `.docs/instructions.md`.
+- Declare every test function in the comment style, `test_snake_case_name() { # @test`.
+  Never use the `@test "description" {` form, even if an existing exercise does.
+- Keep test order aligned with the numbered tasks in `.docs/instructions.md`.
 - Tag every test with `# bats test_tags=task:<N>` on the line immediately above the test definition, matching the task number in `.docs/instructions.md` (for example, `# bats test_tags=task:1`).
 - Use `run bash <snake_slug>.sh ...` and the `assert_success` / `assert_failure` / `assert_output` family from `bats-extra.bash`.
 - Tests are hand-written: concept exercises have no `.meta/template.j2` or `.meta/tests.toml`, and `bin/generate_tests` does not apply.
@@ -216,6 +218,7 @@ Run these in order and report the results honestly:
 
    This copies the exemplar over the stub name in a temp dir and runs the bats suite.
    It must pass all tests with zero skips.
+   If there are bash versions in `~/bash`, also run the tests and the examples in `.docs/` with each of them, as described in [validation.md](../../../docs/track_topics/validation.md#other-bash-versions).
 
 3. **ShellCheck:**
 
@@ -258,6 +261,5 @@ Run these in order and report the results honestly:
 
 ## Follow-ups (mention these to the user; do only if asked)
 
-- Update `docs/SYLLABUS.md` to link the new exercise.
 - If the story is novel (not forked from another track), the exercise needs an icon: open an issue in the exercism/website-icons repository.
 - When the exercise (and enough of the syllabus) is ready for students, change its status from `wip` to `beta` and set top-level `status.concept_exercises` to `true`.

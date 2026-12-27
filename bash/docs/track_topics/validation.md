@@ -25,6 +25,26 @@ For broad exercise changes, validate all exercises:
 bin/validate_exercises
 ```
 
+### Other bash versions
+
+A maintainer's computer may have several bash versions installed, each at `~/bash/<version>/bin/bash`.
+If there are any, run exercise tests and documentation examples with each of them, as well as with the default bash.
+If there are none, use the default bash, and do not install any.
+
+Put a version's directory first in `PATH`, so that `bats` and the tests use that bash:
+
+```bash
+for bash in "$HOME"/bash/*/bin/bash; do
+    [[ -x $bash ]] || continue
+    echo "== $bash"
+    PATH=${bash%/*}:$PATH bin/validate_one_exercise exercises/practice/two-fer
+done
+```
+
+Run a documentation example by copying it to a script in a temporary directory, then running that with `"$bash"`.
+Report which versions ran.
+A failure on a version older than the one that an exercise or concept says it needs is expected.
+
 Run ShellCheck over active exercise shell files with:
 
 ```bash

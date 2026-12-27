@@ -36,7 +36,7 @@ Adopt this persona when reviewing student-facing files:
    - If the user says something contextual such as "review this", infer the exercise from the conversation.
    - Only ask the user to clarify if no exercise or concept can be identified.
 2. Read `config.json` under `.exercises.concept` to find the exercise's `concepts` and `prerequisites`.
-3. Read `docs/SYLLABUS.md` to see where the concept fits in the syllabus.
+3. Read <https://exercism.org/tracks/bash/concepts> to see where the concept fits in the syllabus.
 4. Read `concepts/<concept-slug>/introduction.md` (and those of prerequisites when needed) to establish what the learner knows before starting.
 5. Read [bash-conventions.md](../../../docs/track_topics/bash-conventions.md), [validation.md](../../../docs/track_topics/validation.md), [POLICIES.md](../../../POLICIES.md), [AGENTS.md](../../../AGENTS.md), and [add-concept-exercise](../add-concept-exercise/SKILL.md), which describes the expected exercise files.
 
@@ -62,6 +62,8 @@ Run these from the repository root and record their results:
 2. `shellcheck exercises/concept/<exercise-slug>/<snake_slug>.sh exercises/concept/<exercise-slug>/.meta/exemplar.sh`
    (`bin/lint` skips `wip` exercises, so run `shellcheck` directly.)
 3. `bin/configlet lint`, if `bin/configlet` is present.
+
+If there are bash versions in `~/bash`, also run the tests and the examples in `.docs/` with each of them, as described in [validation.md](../../../docs/track_topics/validation.md#other-bash-versions).
 
 Do not fetch or install anything.
 Report any check that could not run.
@@ -98,6 +100,8 @@ Check `.docs/hints.md` and metadata:
 - **Structure**:
   - Starts with `#!/usr/bin/env bats` and `load bats-extra`.
   - Contains **no `skip` directives**.
+  - Declares every test function in the comment style, `test_snake_case_name() { # @test`.
+    Flag any `@test "description" {` declaration.
   - Test order matches the numbered tasks.
   - Uses `run bash <snake_slug>.sh ...` with the `assert_*` helpers.
   - Does not require a particular function unless the task demands it.
