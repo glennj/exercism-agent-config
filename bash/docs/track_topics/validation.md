@@ -45,6 +45,9 @@ Run a documentation example by copying it to a script in a temporary directory, 
 Report which versions ran.
 A failure on a version older than the one that an exercise or concept says it needs is expected.
 
+`bin/validate_one_exercise` requires bash 4.4 or later.
+To test an exercise with an older version, copy its tests, `bats-extra.bash`, any editor files, and the example solution (renamed to the stub's name) into a temporary directory, then run `BATS_RUN_SKIPPED=true bats` there, with that version first in `PATH`.
+
 Run ShellCheck over active exercise shell files with:
 
 ```bash
